@@ -1,0 +1,23 @@
+# Python code​​​​​​‌‌‌‌​​​‌‌‌‌‌‌‌‌​‌​‌‌​‌​‌​ below
+
+def encodeString(stringVal):
+    prevChar = stringVal[0]
+    Counter = 0
+    myList = []
+    for char in stringVal:
+        if char == prevChar:
+            Counter = Counter + 1
+        else:
+            myList.append((prevChar, Counter))
+            Counter = 1
+            prevChar = char
+    myList.append((prevChar, Counter))
+    return myList
+    pass
+
+def decodeString(encodedList):
+    decodeString = ""
+    for key, value in encodedList:
+        decodeString = decodeString + (key*value)
+    return decodeString
+    pass
